@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.0.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Lista de Usuarios</h1>
+        <button class="btn btn-primary" onclick="openCreateModal()">+ Nuevo Usuario</button>
+    </div>
+
+    <table id="userTable" class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="container"></tbody>
+    </table>
+</div>
+
+<!-- Modal Crear / Editar -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalLabel">Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- ID (solo visible al editar) -->
+                <div class="mb-3" id="idField" style="display:none;">
+                    <label for="modalId" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="modalId" readonly>
+                </div>
+
+                <!-- Nombre -->
+                <div class="mb-3">
+                    <label for="modalFirstName" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="modalFirstName" placeholder="Nombre">
+                </div>
+
+                <!-- Apellido -->
+                <div class="mb-3">
+                    <label for="modalLastName" class="form-label">Apellido</label>
+                    <input type="text" class="form-control" id="modalLastName" placeholder="Apellido">
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="modalEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="modalEmail" placeholder="correo@ejemplo.com">
+                </div>
+
+                <!-- Username -->
+                <div class="mb-3">
+                    <label for="modalUsername" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="modalUsername" placeholder="nombre_usuario">
+                </div>
+
+                <!-- Rol -->
+                <div class="mb-3">
+                    <label for="modalRole" class="form-label">Rol</label>
+                    <select class="form-select" id="modalRole">
+                        <option value="user">User</option>
+                        <option value="moderator">Moderator</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="saveUser()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmación Eliminar -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Eliminar Usuario</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                ¿Estás seguro de que deseas eliminar el usuario con ID <strong id="deleteIdLabel"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="/web/js/users.js"></script>
+</body>
+</html>

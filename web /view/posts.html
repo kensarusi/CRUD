@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Posts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.0.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Lista de Posts</h1>
+        <button class="btn btn-primary" onclick="openCreateModal()">+ Nuevo Post</button>
+    </div>
+
+    <table id="postTable" class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Título</th>
+                <th>Views</th>
+                <th>Likes</th>
+                <th>User ID</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="container"></tbody>
+    </table>
+</div>
+
+<!-- Modal Crear / Editar -->
+<div class="modal fade" id="postModal" tabindex="-1" aria-labelledby="postModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="postModalLabel">Post</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- ID (solo visible al editar) -->
+                <div class="mb-3" id="idField" style="display:none;">
+                    <label for="modalId" class="form-label">ID</label>
+                    <input type="text" class="form-control" id="modalId" readonly>
+                </div>
+
+                <!-- Título -->
+                <div class="mb-3">
+                    <label for="modalTitle" class="form-label">Título</label>
+                    <input type="text" class="form-control" id="modalTitle" placeholder="Título del post">
+                </div>
+
+                <!-- Body -->
+                <div class="mb-3">
+                    <label for="modalBody" class="form-label">Contenido</label>
+                    <textarea class="form-control" id="modalBody" rows="4" placeholder="Escribe el contenido del post..."></textarea>
+                </div>
+
+                <!-- Views -->
+                <div class="mb-3">
+                    <label for="modalViews" class="form-label">Views</label>
+                    <input type="number" class="form-control" id="modalViews" placeholder="0" min="0">
+                </div>
+
+                <!-- User ID -->
+                <div class="mb-3">
+                    <label for="modalUserId" class="form-label">User ID</label>
+                    <input type="number" class="form-control" id="modalUserId" placeholder="ID del usuario" min="1">
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="savePost()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmación Eliminar -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Eliminar Post</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                ¿Estás seguro de que deseas eliminar el post con ID <strong id="deleteIdLabel"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="/web/js/posts.js"></script>
+</body>
+</html>
